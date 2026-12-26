@@ -1,0 +1,13 @@
+{
+  "name": "iso-uki-game",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node tests/serve.mjs",
+    "test": "node tests/all.mjs"
+  }
+}

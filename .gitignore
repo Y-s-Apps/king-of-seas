@@ -1,0 +1,8 @@
+# 組み立てや検査で作り直せるもの
+/single.html
+/site.zip
+/logs/
+/shots/
+/tests/build/
+node_modules/
+.DS_Store

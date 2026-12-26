@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers が読む設定。public/ の中身をそのまま配るだけで、サーバー側のプログラムは無い
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Cloudflareの画面にあるWorkerの名前と同じにする。違うと公開が失敗する
+  "name": "king-of-seas",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

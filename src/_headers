@@ -1,0 +1,14 @@
+# Cloudflare Pages / Workers が読む設定。このファイル自体は公開されない
+# /* と /assets/* では別々の名前のヘッダーだけを書く（同じ名前を2回書くと、値がカンマでつながってしまう）
+/*
+  Content-Security-Policy: {{csp}}
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: {{permissions}}
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# 名前に中身の指紋が入っているので、ずっと使い回してよい。index.html は毎回確かめ直す（Cloudflareの初期設定）
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

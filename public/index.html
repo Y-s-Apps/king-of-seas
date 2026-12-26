@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+/>
+<title>海の王者｜磯のウキ釣りゲーム</title>
+<meta name="description" content="縦画面で親指1本で遊ぶ、磯のウキ釣りゲーム。ウキを投げ、沈んだら上へはじいて掛け、走る魚と逆へ竿を倒して駆け引きする。外道にエサを取られる前に、ウキの動きで見分ける。釣った魚は墨の魚拓で残る。" />
+<meta name="theme-color" content="#0b1a22" />
+<meta name="color-scheme" content="dark" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="海の王者" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="海の王者｜磯のウキ釣りゲーム" />
+<meta property="og:description" content="縦画面で親指1本で遊ぶ、磯のウキ釣りゲーム。ウキを投げ、沈んだら上へはじいて掛け、走る魚と逆へ竿を倒して駆け引きする。外道にエサを取られる前に、ウキの動きで見分ける。釣った魚は墨の魚拓で残る。" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.c399f2a42c.css">
+<script src="/assets/game.ce22e192ad.js" defer></script>
+</head>
+<body>
+<main id="stage">
+<canvas id="gl"></canvas>
+<div id="scrim"></div>
+<section id="top" inert>
+<div class="pl tp"><span id="clock"></span><span id="envT"></span></div>
+<div id="bait" class="pl tp">エサ<b id="baitN"></b></div>
+<span class="sp"></span>
+<button id="bookB" class="ic" aria-label="魚拓帳">
+<svg viewBox="0 0 24 24">
+<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6" />
+</svg>
+</button>
+<button id="menuB" class="ic" aria-label="ポーズ">
+<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg>
+</button>
+</section>
+<div id="dist" class="pl">
+<b id="distN">0</b><u>m</u>
+<p id="distS"></p>
+<em id="lineB"></em>
+</div>
+<div id="msg"><b></b><span id="sub"></span></div>
+<div id="castM"></div>
+<div id="goalS" class="pl"><b></b><span></span></div>
+<div id="hint" role="status"></div>
+<div id="finger"></div>
+<button id="back" inert>回収する</button>
+<div id="tana" role="group" aria-label="タナ（狙う深さ）" inert>
+<span>タナ</span><button data-i="0">浅い<small>2m</small></button
+><button data-i="1">中層<small>4m</small></button><button data-i="2">深い<small>7m</small></button>
+</div>
+<section id="fight" inert>
+<div id="ring">
+<svg id="gauge" viewBox="0 0 220 220"></svg>
+<div id="pad">
+<svg viewBox="-76 -76 152 152">
+<circle class="rim" r="70" />
+<g id="tg">
+<path class="a" d="M57 -38A68.5 68.5 0 0 1 57 38" />
+<path class="b" d="M57 -38A68.5 68.5 0 0 1 57 38" pathLength="100" />
+</g>
+<circle class="hub" r="29" />
+<g id="reel" class="hd">
+<circle r="8" />
+<path d="M0 -8V-19" />
+<circle cy="-21" r="3.4" fill="#f4efe4" />
+</g>
+<g id="fm"><path d="M-13 0C-8 -7 3 -7 8 -1.5L14 -6V6L8 1.5C3 7 -8 7 -13 0Z" /></g>
+<circle id="kn" class="kn" r="13" /></svg
+><em id="padT">押して巻く</em>
+</div>
+</div>
+<div
+id="drag"
+class="pl"
+role="slider"
+aria-label="ドラグ"
+aria-valuemin="0"
+aria-valuemax="100"
+aria-valuenow="40"
+>
+<div class="l">ドラグ<span id="dragV"></span></div>
+<div class="t"><div id="dragK"></div></div>
+</div>
+<button id="netB" inert>
+<svg viewBox="0 0 186 186" aria-hidden="true">
+<circle id="netC" cx="93" cy="93" r="86" pathLength="540" /></svg
+>すくう<small>押し直す</small>
+</button>
+</section>
+<section id="title">
+<h1 aria-label="海の王者"><span>海</span><span>の</span><span>王</span><span>者</span></h1>
+<div class="b">
+<p class="s">磯のウキ釣り、読み合いの一竿</p>
+<div id="tods">
+<button data-h="5.45" class="sel">朝まずめ</button><button data-h="11">日中</button
+><button data-h="17.2">夕まずめ</button><button data-h="21">夜</button>
+</div>
+<button id="go" class="cta">竿を出す</button>
+<div class="two">
+<button id="bookT" class="t">魚拓帳</button
+><button id="handT" class="t" aria-label="利き手の切り替え"></button>
+</div>
+</div>
+</section>
+<section id="result" inert></section>
+<section id="menu" role="dialog" aria-modal="true" aria-label="ポーズ" inert>
+<div id="menuA">
+<h2>ポーズ</h2>
+<button id="resume" class="cta">つづける</button>
+<button id="snd" class="ln" aria-pressed="true">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 10v4h4l5 4V6L8 10z" />
+<path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" /></svg
+>音<span id="sndT">オン</span>
+</button>
+<button id="quit" class="ln">タイトルへ戻る</button>
+</div>
+<div id="menuQ" hidden>
+<h2>魚を逃がす？</h2>
+<p>やりとり中の魚は逃げます。<br />これまでの釣果は残ります。</p>
+<button id="leave" class="ln">逃がしてタイトルへ</button>
+<button id="stay" class="cta">やりとりを続ける</button>
+</div>
+</section>
+<div id="pause"><b>押して再開</b><span>指を置くと、続きから始まります</span></div>
+<section id="book" class="washi" inert>
+<h2>魚拓帳</h2>
+<ul id="bookL"></ul>
+<button id="bookX">閉じる</button>
+</section>
+<p id="load">海を準備しています</p>
+<div id="err" role="alert" hidden>
+<p id="errT"></p>
+<button id="errB" class="cta">読み込み直す</button>
+</div>
+<noscript><p id="nojs">このゲームを遊ぶには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+</main>
+<div id="turn">
+<p>縦画面のゲームです。<br />スマホを縦に持ってください。</p>
+</div>
+</body>
+</html>
